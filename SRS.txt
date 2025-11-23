@@ -1,0 +1,1187 @@
+# Software Requirements Specification (SRS)
+## Frederick Atkinson Personal Landing Page
+
+**Version:** 1.0  
+**Date:** November 21, 2024  
+**Project Type:** Personal Brand Website / Linktree Alternative  
+**Target Deployment:** Vercel  
+**Primary Developer Tools:** Claude Code / Cursor
+
+---
+
+## Table of Contents
+1. [Introduction](#1-introduction)
+2. [Overall Description](#2-overall-description)
+3. [Specific Requirements](#3-specific-requirements)
+4. [System Features](#4-system-features)
+5. [External Interface Requirements](#5-external-interface-requirements)
+6. [Non-Functional Requirements](#6-non-functional-requirements)
+7. [Content Specifications](#7-content-specifications)
+8. [Appendices](#8-appendices)
+
+---
+
+## 1. Introduction
+
+### 1.1 Purpose
+This SRS document specifies the requirements for a mobile-first personal landing page for Frederick Atkinson, a literary creator and medieval scholar. The website serves as a professional alternative to Linktree, consolidating his digital presence across multiple platforms while showcasing his literary recommendations and scholarly work.
+
+### 1.2 Document Conventions
+- **Must have**: Core requirements (P0)
+- **Should have**: Important but not critical (P1)
+- **Could have**: Nice to have features (P2)
+- **Won't have**: Out of scope for v1.0
+
+### 1.3 Intended Audience
+- **Primary Users**: Frederick Atkinson's followers from TikTok (200k+), Instagram (100k+), and YouTube
+- **Secondary Users**: New visitors discovering Frederick through search or referrals
+- **Stakeholders**: Frederick Atkinson (content owner), developers implementing the site
+
+### 1.4 Project Scope
+A single-page, mobile-first website that:
+- Replaces Linktree with a branded, professional presence
+- Connects visitors to Frederick's platforms (Substack, YouTube, Instagram, TikTok, books)
+- Showcases 5 curated book recommendations
+- Reflects Frederick's brand: medieval scholarship, dark academia, literary curation
+- Loads fast (<2s) and works flawlessly on mobile devices
+
+**Out of Scope for v1.0:**
+- Content Management System (CMS)
+- User authentication/login
+- E-commerce functionality
+- Blog/dynamic content updates
+- Search functionality
+- Multi-language support
+
+---
+
+## 2. Overall Description
+
+### 2.1 Product Perspective
+This is a standalone, single-page web application that acts as Frederick Atkinson's central digital hub. It interfaces with external platforms (social media, Substack, Goodreads) through outbound links but does not pull live data from APIs.
+
+**System Context:**
+```
+[User's Mobile Browser] 
+    ↓
+[Frederick's Landing Page]
+    ↓
+[External Platforms: TikTok, Instagram, YouTube, Substack, Goodreads, LinkedIn]
+```
+
+### 2.2 Product Functions
+1. **Hero Introduction**: Display Frederick's name, tagline, and brief bio
+2. **Platform Links**: Provide organized, prioritized links to all Frederick's platforms
+3. **Book Curation**: Showcase 5 essential book recommendations with covers and commentary
+4. **Current Focus**: Display Frederick's current reading/projects (optional for v1.0)
+5. **Responsive Design**: Adapt seamlessly across mobile, tablet, and desktop
+6. **Visual Identity**: Communicate warmth, scholarship, and literary sophistication through design
+
+### 2.3 User Classes and Characteristics
+
+| User Class | Characteristics | Technical Expertise | Primary Goal |
+|------------|----------------|---------------------|--------------|
+| **Mobile BookTok Followers** | Ages 18-35, high social media usage, reading enthusiasts | Low-Medium | Quick access to TikTok/Instagram, book recommendations |
+| **Literary Enthusiasts** | Ages 25-45, deep readers, interested in medieval lit | Medium | Access to Substack essays, YouTube videos, book list |
+| **Academic/Professional** | Ages 30-60, scholars, publishers, media | Medium-High | LinkedIn profile, published works, credentials |
+
+### 2.4 Operating Environment
+- **Client-side**: Modern web browsers (Chrome 90+, Safari 14+, Firefox 88+, Edge 90+)
+- **Devices**: Primarily mobile (iOS/Android), secondarily tablet and desktop
+- **Hosting**: Vercel edge network (global CDN)
+- **Performance Target**: Works on 3G connections (emerging markets, rural areas)
+
+### 2.5 Design and Implementation Constraints
+
+**Technical Constraints:**
+- Must be built with React + Next.js 14+ (App Router)
+- Must deploy on Vercel without backend services
+- No database or CMS (static content in JSON files)
+- Maximum initial page load: 2 seconds on 4G
+- Lighthouse performance score: 90+
+
+**Design Constraints:**
+- Mobile-first design (320px minimum width)
+- Warm neutral color palette (cream, beige, brown)
+- Hand-drawn aesthetic with organic spacing
+- Must not look like generic AI-generated sites
+- Accessibility: WCAG 2.1 Level AA compliance
+
+**Content Constraints:**
+- All content must be statically defined (no dynamic fetching)
+- Book recommendations: exactly 5 books
+- Platform links: 6 primary links
+- Total page weight: <500KB (including images)
+
+### 2.6 Assumptions and Dependencies
+
+**Assumptions:**
+- Frederick will provide actual URLs for all platforms
+- Book cover images can be sourced or provided
+- Content updates will be infrequent (monthly/quarterly)
+- Most traffic will come from mobile social media apps
+
+**Dependencies:**
+- Next.js framework and React library
+- Vercel deployment platform
+- Image hosting (Vercel or external CDN)
+- Custom web fonts (Google Fonts or self-hosted)
+- SVG ornament assets (created or sourced)
+
+---
+
+## 3. Specific Requirements
+
+### 3.1 Functional Requirements
+
+#### FR-1: Hero Section
+**Priority:** Must Have (P0)
+
+**FR-1.1** The system shall display Frederick Atkinson's name prominently at the top of the page
+- Font size: 2.5rem (mobile), 3.5rem (desktop)
+- Serif typeface (Crimson Text, Lora, or EB Garamond)
+- Color: Deep charcoal (#2C2420)
+
+**FR-1.2** The system shall display a tagline below the name
+- Text: "Literary creator exploring medieval minds & modern stories"
+- Font size: 1.125rem
+- Slightly muted text color
+
+**FR-1.3** The system shall include a decorative hand-drawn flourish ornament below the tagline
+- SVG format
+- Stroke color: Muted brown (#8B7355)
+- Maximum width: 120px
+- Centered alignment
+
+#### FR-2: About Section
+**Priority:** Must Have (P0)
+
+**FR-2.1** The system shall display a brief biographical paragraph
+- Content: "I run a literary TikTok (@frederick.atkinson) with 200k+ followers and Instagram (@frederick_atkinson) with 100k+ followers, where I share book recommendations, explore Old English and Anglo-Saxon literature, and dive into contemporary fiction. Creator of Fredymology - a video essay series on medieval literature and historical linguistics. Author of Sceadugenga and other medieval-inspired works."
+- Font size: 1.125rem (18px)
+- Line height: 1.7
+- Maximum width: 600px for readability
+
+**FR-2.2** Social media handles shall be visually distinct
+- Color: Muted brown (#8B7355)
+- Non-clickable (context only)
+
+#### FR-3: Platform Links Section
+**Priority:** Must Have (P0)
+
+**FR-3.1** The system shall display a section title "Connect & Explore"
+- Font size: 1.75rem (mobile), 2.25rem (desktop)
+- Serif typeface
+- Hand-drawn divider ornament below
+
+**FR-3.2** The system shall display 6 platform link cards in the following priority order:
+1. Substack (PRIMARY)
+2. YouTube
+3. Instagram
+4. TikTok
+5. My Books (Goodreads/purchase)
+6. LinkedIn
+
+**FR-3.3** Each link card shall contain:
+- Platform icon (24px, muted brown color)
+- Platform name (1.25rem, bold serif)
+- Descriptive text (1rem, 1-2 sentences explaining the platform's content)
+- Clickable area covering entire card
+- Link opens in new tab (`target="_blank" rel="noopener noreferrer"`)
+
+**FR-3.4** Link card specifications:
+
+| Platform | Name | Description |
+|----------|------|-------------|
+| Substack | Substack | "Long-form essays on literature, philosophy, and the medieval imagination. Dive deeper into the books and ideas that shape our world." |
+| YouTube | YouTube | "Fredymology: Video essays exploring Old English, Anglo-Saxon culture, and medieval literary history. From Beowulf to Chaucer." |
+| Instagram | Instagram | "Daily book recommendations, literary musings, and glimpses into the reading life. 100k+ book lovers." |
+| TikTok | TikTok | "BookTok for the thoughtful reader. 200k+ followers exploring books that might change your life." |
+| Books | My Books | "Sceadugenga and other medieval-inspired fiction. Stories of monsters, magic, and the old worlds." |
+| LinkedIn | LinkedIn | "Professional background and literary work." |
+
+**FR-3.5** Link card visual design:
+- Background: Soft cream (#FAF8F3)
+- Border: 1px solid rgba(139, 115, 85, 0.2)
+- Border-radius: 8-12px
+- Padding: 1.5rem
+- Margin between cards: 1rem (mobile), 1.25rem (desktop)
+
+#### FR-4: Book Recommendations Section
+**Priority:** Must Have (P0)
+
+**FR-4.1** The system shall display a section title "Frederick's Essential Reads"
+- Subtitle: "Books that might change your life"
+- Hand-drawn ornamental divider above section
+
+**FR-4.2** The system shall display exactly 5 book recommendations
+
+**FR-4.3** Each book recommendation shall contain:
+- Book cover image (80-100px width, optimized)
+- Book title (bold, 1.125rem)
+- Author name (0.95rem, muted color)
+- Frederick's commentary (1-2 sentences, 1rem, italic or lighter weight)
+- Optional "Find on Goodreads →" link (subtle, 0.875rem)
+
+**FR-4.4** Book recommendations content:
+
+| # | Title | Author | Cover | Frederick's Take |
+|---|-------|--------|-------|------------------|
+| 1 | The Name of the Rose | Umberto Eco | [image] | "Medieval mystery meets semiotics in a labyrinth for the mind. A master class in how detective fiction can carry profound philosophical weight." |
+| 2 | Beowulf | Seamus Heaney (trans.) | [image] | "The foundation of English literature, raw and mythic. Every line pulses with the Old English worldview - monsters aren't just evil, they're existential." |
+| 3 | The Remains of the Day | Kazuo Ishiguro | [image] | "A meditation on dignity, regret, and what we sacrifice for duty. Ishiguro's prose is deceptively simple, devastatingly precise." |
+| 4 | Piranesi | Susanna Clarke | [image] | "A love letter to wonder and the architecture of meaning. Clarke builds a world that feels both ancient and freshly discovered." |
+| 5 | The Left Hand of Darkness | Ursula K. Le Guin | [image] | "Science fiction as anthropology. Le Guin imagines gender fluidity not as allegory but as lived reality, reshaping how we see humanity." |
+
+**FR-4.5** Book card layout:
+- Horizontal layout on mobile (cover left, text right)
+- Cover: Rounded corners (4px), subtle shadow (0 2px 8px rgba(0,0,0,0.1))
+- Spacing between books: 2-2.5rem
+- Touch-friendly (if linked, minimum 44px tap target)
+
+#### FR-5: Current Focus Section
+**Priority:** Should Have (P1)
+
+**FR-5.1** The system may display a "Now" section showing Frederick's current activities
+- Title: "Now"
+- Font size: 1.75rem
+
+**FR-5.2** Content (if implemented):
+```
+Currently reading every book shortlisted for the 2024 Booker Prize.
+
+Exploring: The intersection of cannibalistic love stories in contemporary fiction and what they reveal about desire and consumption.
+
+Working on: New episodes of Fredymology covering Middle English poetry and the world of Chaucer's pilgrims.
+```
+
+#### FR-6: Footer Section
+**Priority:** Must Have (P0)
+
+**FR-6.1** The system shall display a footer with:
+- Small medieval-style ornament (SVG, centered)
+- Copyright notice: "© 2024 Frederick Atkinson"
+- Tagline: "Literary creator • Medieval scholar • BookTok storyteller"
+- Quote: "In books, we find the old worlds and new selves."
+
+**FR-6.2** Footer styling:
+- Text align: center
+- Font size: 0.875rem
+- Color: Muted brown (#8B7355)
+- Padding: 3rem vertical
+
+#### FR-7: Content Management
+**Priority:** Must Have (P0)
+
+**FR-7.1** The system shall store content in structured JSON files within a `/content` directory
+
+**FR-7.2** Required JSON files:
+- `links.json` - Platform links with URLs, names, descriptions, icons
+- `books.json` - Book recommendations with titles, authors, covers, commentary
+- `about.json` - Bio text and "Now" section content
+
+**FR-7.3** JSON schema for links.json:
+```json
+{
+  "links": [
+    {
+      "id": "substack",
+      "priority": 1,
+      "name": "Substack",
+      "url": "[PLACEHOLDER_URL]",
+      "description": "Long-form essays on literature...",
+      "icon": "pen"
+    }
+  ]
+}
+```
+
+**FR-7.4** JSON schema for books.json:
+```json
+{
+  "books": [
+    {
+      "id": 1,
+      "title": "The Name of the Rose",
+      "author": "Umberto Eco",
+      "coverImage": "/book-covers/name-of-the-rose.jpg",
+      "commentary": "Medieval mystery meets semiotics...",
+      "goodreadsUrl": "[OPTIONAL]"
+    }
+  ]
+}
+```
+
+---
+
+### 3.2 User Interface Requirements
+
+#### UI-1: Responsive Breakpoints
+**Priority:** Must Have (P0)
+
+**UI-1.1** Mobile (default):
+- Viewport: 320px - 767px
+- Single column layout
+- Font sizes: Base 16px, scaling factor 1.125
+- Touch targets: Minimum 44px × 44px
+- Padding: 1.5rem horizontal
+
+**UI-1.2** Tablet:
+- Viewport: 768px - 1023px
+- Single column layout, max-width 680px centered
+- Font sizes: Base 17px
+- Padding: 2rem horizontal
+
+**UI-1.3** Desktop:
+- Viewport: 1024px+
+- Single column layout, max-width 720px centered
+- Font sizes: Base 18px
+- Link cards may display 2-column grid if space permits
+- Padding: 3rem horizontal
+
+#### UI-2: Typography System
+**Priority:** Must Have (P0)
+
+**UI-2.1** Font families:
+- **Headings**: Serif (Crimson Text, Lora, or EB Garamond) from Google Fonts
+- **Body**: Same serif as headings for consistency
+- **Fallback**: Georgia, 'Times New Roman', serif
+
+**UI-2.2** Type scale:
+
+| Element | Mobile | Desktop | Weight | Line Height |
+|---------|--------|---------|--------|-------------|
+| H1 (Name) | 2.5rem (40px) | 3.5rem (56px) | 600 | 1.2 |
+| H2 (Sections) | 1.75rem (28px) | 2.25rem (36px) | 600 | 1.3 |
+| Body Large | 1.125rem (18px) | 1.25rem (20px) | 400 | 1.7 |
+| Body | 1rem (16px) | 1.125rem (18px) | 400 | 1.7 |
+| Small | 0.875rem (14px) | 0.875rem (14px) | 400 | 1.5 |
+
+#### UI-3: Color Palette
+**Priority:** Must Have (P0)
+
+**UI-3.1** Primary colors:
+
+| Color Name | Hex Code | Usage |
+|------------|----------|-------|
+| Cream | #F5F1E8 | Page background |
+| Soft Beige | #E8E0D5 | Card backgrounds, secondary areas |
+| Soft Cream | #FAF8F3 | Link card backgrounds |
+| Muted Brown | #8B7355 | Icons, accents, ornaments, links |
+| Deep Charcoal | #2C2420 | Primary text, headings |
+| Medium Gray | #5A524C | Secondary text |
+| Light Brown | rgba(139, 115, 85, 0.2) | Borders, dividers |
+
+**UI-3.2** Accessibility requirements:
+- Text on cream background: Minimum contrast ratio 4.5:1 (WCAG AA)
+- Interactive elements: Minimum contrast ratio 3:1
+- All color combinations must pass WebAIM contrast checker
+
+#### UI-4: Spacing System
+**Priority:** Must Have (P0)
+
+**UI-4.1** Organic spacing (not rigid 8px grid):
+- Section vertical padding: 3-5rem (varies intentionally)
+- Between major elements: 1.5-3rem
+- Within cards: 1.5rem padding
+- Between paragraphs: 1rem
+- Between list items: 0.75rem
+
+**UI-4.2** Breathing room philosophy:
+- No element should feel cramped
+- Vary spacing slightly between sections for organic feel
+- More space above section titles than below
+
+#### UI-5: Interactive States
+**Priority:** Must Have (P0)
+
+**UI-5.1** Link card hover (desktop):
+- Transform: `translateY(-2px)`
+- Shadow: `0 4px 12px rgba(44, 36, 32, 0.08)`
+- Transition: `200ms ease-in-out`
+- Border color: Slightly darker brown
+
+**UI-5.2** Link card active/pressed (mobile):
+- Background: Slightly darker cream
+- Scale: `0.98`
+- No shadow change
+
+**UI-5.3** Focus states (keyboard navigation):
+- Outline: 2px solid muted brown (#8B7355)
+- Outline offset: 2px
+- Visible on all interactive elements
+
+**UI-5.4** Visited links:
+- No color change (maintain consistency)
+
+#### UI-6: Ornamental Elements
+**Priority:** Must Have (P0)
+
+**UI-6.1** Hand-drawn SVG ornaments required:
+1. **Hero flourish**: Below tagline, 80-120px wide, centered
+2. **Section dividers**: Above major sections, 150-200px wide, centered
+3. **Footer ornament**: Small symmetrical motif, 60px wide
+
+**UI-6.2** Ornament style guide:
+- Line-drawn, not filled shapes
+- Stroke width: 1-2px
+- Color: Muted brown (#8B7355)
+- Inspiration: Medieval manuscript illumination (simplified, minimal)
+- File format: SVG (inline or external)
+- File size: <5KB each
+
+**UI-6.3** Paper texture:
+- Subtle linen or aged paper texture as background
+- Opacity: 0.03-0.05 (very subtle)
+- File: PNG or CSS pattern
+- Applied to body background
+- Should not interfere with text readability
+
+---
+
+## 4. System Features
+
+### 4.1 Navigation
+
+**Description:**  
+Single-page application with smooth scroll behavior. No traditional navigation menu required.
+
+**Priority:** Must Have (P0)
+
+**Functional Requirements:**
+- **SF-1.1**: Clicking any platform link shall open the destination URL in a new browser tab
+- **SF-1.2**: All anchor links within the page (if any) shall use smooth scroll behavior
+- **SF-1.3**: Browser back button shall work normally (return to previous page, not scroll position)
+
+**Technical Requirements:**
+- Use Next.js `<Link>` component for internal navigation (if any)
+- Use standard `<a>` tags with `target="_blank"` for external links
+- Include `rel="noopener noreferrer"` on all external links for security
+
+### 4.2 Image Loading
+
+**Description:**  
+Optimized loading of book cover images and ornamental graphics.
+
+**Priority:** Must Have (P0)
+
+**Functional Requirements:**
+- **SF-2.1**: Book cover images shall load progressively (blur-up effect)
+- **SF-2.2**: Images shall be lazy-loaded below the fold
+- **SF-2.3**: All images shall have descriptive alt text for accessibility
+- **SF-2.4**: Failed image loads shall display graceful fallback (placeholder or text)
+
+**Technical Requirements:**
+- Use Next.js `<Image>` component with automatic optimization
+- Image formats: WebP with JPEG fallback
+- Book covers: Max 100px width, quality 85
+- SVG ornaments: Inline for hero, external files for others
+- Alt text format: "[Book Title] by [Author] - Book Cover"
+
+### 4.3 Analytics (Optional)
+
+**Description:**  
+Track page views and link clicks for Frederick's insights.
+
+**Priority:** Could Have (P2)
+
+**Functional Requirements:**
+- **SF-3.1**: System may track page views without cookies
+- **SF-3.2**: System may track outbound link clicks
+- **SF-3.3**: No personally identifiable information (PII) shall be collected
+- **SF-3.4**: Analytics shall not impact page load performance
+
+**Technical Requirements:**
+- Use Vercel Analytics (privacy-friendly, no consent banner required)
+- Or use Plausible/Fathom Analytics (GDPR-compliant)
+- No Google Analytics due to privacy concerns
+
+---
+
+## 5. External Interface Requirements
+
+### 5.1 User Interfaces
+
+#### 5.1.1 Mobile Interface (Primary)
+- **Viewport**: 375px × 667px (iPhone SE as baseline)
+- **Layout**: Single column, vertical scroll
+- **Navigation**: Scroll-based, no hamburger menu
+- **Touch targets**: Minimum 44px height
+- **Typography**: Minimum 16px base font size (no zoom required)
+
+#### 5.1.2 Desktop Interface (Secondary)
+- **Viewport**: 1440px × 900px (typical laptop)
+- **Layout**: Centered column, max-width 720px
+- **Hover states**: Active on all interactive elements
+- **Typography**: Larger scale (18px base)
+
+### 5.2 Hardware Interfaces
+Not applicable (web-based application with no hardware dependencies)
+
+### 5.3 Software Interfaces
+
+#### 5.3.1 Framework Dependencies
+- **Next.js 14+**: React framework with App Router
+- **React 18+**: UI library
+- **TypeScript 5+**: Type safety
+- **Tailwind CSS 3+**: Utility-first styling
+
+#### 5.3.2 External Services
+- **Vercel**: Hosting and CDN
+- **Google Fonts API**: Font delivery (or self-hosted fonts)
+- **External platforms** (read-only, no API integration):
+  - Substack
+  - YouTube
+  - Instagram
+  - TikTok
+  - Goodreads
+  - LinkedIn
+
+### 5.4 Communications Interfaces
+
+#### 5.4.1 HTTP Protocol
+- **HTTPS only**: All traffic encrypted (Vercel auto-provisions SSL)
+- **HTTP/2**: Enabled by default on Vercel
+- **Response codes**:
+  - 200: Successful page load
+  - 404: Page not found (if user navigates to invalid route)
+  - 500: Server error (should never occur in static site)
+
+#### 5.4.2 API Endpoints
+Not applicable (no backend APIs in v1.0)
+
+---
+
+## 6. Non-Functional Requirements
+
+### 6.1 Performance Requirements
+
+#### 6.1.1 Page Load Performance
+**Priority:** Must Have (P0)
+
+| Metric | Target | Measurement Tool |
+|--------|--------|------------------|
+| First Contentful Paint (FCP) | <1.2s | Lighthouse |
+| Largest Contentful Paint (LCP) | <2.0s | Lighthouse |
+| Time to Interactive (TTI) | <2.5s | Lighthouse |
+| Total Blocking Time (TBT) | <200ms | Lighthouse |
+| Cumulative Layout Shift (CLS) | <0.1 | Lighthouse |
+| Speed Index | <2.0s | Lighthouse |
+
+**NFR-1.1**: Lighthouse Performance score shall be ≥90 on mobile  
+**NFR-1.2**: Lighthouse Performance score shall be ≥95 on desktop  
+**NFR-1.3**: Total page weight (HTML + CSS + JS + images) shall be <500KB  
+**NFR-1.4**: JavaScript bundle size shall be <100KB (gzipped)
+
+#### 6.1.2 Network Performance
+**NFR-1.5**: Page shall be fully functional on 3G connection (750ms RTT, 1.5Mbps down)  
+**NFR-1.6**: Critical resources shall load in <1s on 4G  
+**NFR-1.7**: No single resource shall exceed 200KB
+
+### 6.2 Scalability Requirements
+
+**NFR-2.1**: System shall handle 10,000 concurrent users without degradation (Vercel CDN handles this)  
+**NFR-2.2**: System shall support traffic spikes from viral TikTok/Instagram posts  
+**NFR-2.3**: Static site architecture ensures infinite horizontal scalability
+
+### 6.3 Security Requirements
+
+#### 6.3.1 Data Security
+**Priority:** Must Have (P0)
+
+**NFR-3.1**: All traffic shall use HTTPS (TLS 1.3)  
+**NFR-3.2**: No user data shall be collected or stored  
+**NFR-3.3**: External links shall use `rel="noopener noreferrer"` to prevent window.opener attacks  
+**NFR-3.4**: Content Security Policy (CSP) headers shall be implemented  
+
+#### 6.3.2 Security Headers
+**NFR-3.5**: The following headers shall be present:
+```
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: geolocation=(), microphone=(), camera=()
+```
+
+### 6.4 Availability Requirements
+
+**NFR-4.1**: System uptime shall be ≥99.9% (Vercel SLA)  
+**NFR-4.2**: Planned maintenance shall occur during off-peak hours (2-4 AM EST)  
+**NFR-4.3**: Global CDN shall ensure <100ms response time for 95% of requests
+
+### 6.5 Maintainability Requirements
+
+#### 6.5.1 Code Quality
+**Priority:** Must Have (P0)
+
+**NFR-5.1**: Code shall follow Next.js best practices and conventions  
+**NFR-5.2**: Components shall be modular and reusable  
+**NFR-5.3**: Code shall include inline comments for complex logic  
+**NFR-5.4**: TypeScript strict mode shall be enabled  
+**NFR-5.5**: ESLint and Prettier shall be configured for code consistency
+
+#### 6.5.2 Content Updates
+**NFR-5.6**: Book recommendations shall be updatable by editing a single JSON file  
+**NFR-5.7**: Platform links shall be updatable by editing a single JSON file  
+**NFR-5.8**: No code changes required for content updates  
+**NFR-5.9**: Content changes shall trigger automatic redeployment on Vercel (Git integration)
+
+### 6.6 Accessibility Requirements (WCAG 2.1 Level AA)
+
+#### 6.6.1 Perceivable
+**Priority:** Must Have (P0)
+
+**NFR-6.1**: All images shall have descriptive alt text  
+**NFR-6.2**: Color contrast ratios shall meet WCAG AA standards:
+- Normal text: ≥4.5:1
+- Large text (18px+ or 14px+ bold): ≥3:1
+- UI components and graphics: ≥3:1
+
+**NFR-6.3**: Content shall not rely solely on color to convey meaning  
+**NFR-6.4**: Text shall be resizable up to 200% without loss of functionality
+
+#### 6.6.2 Operable
+**NFR-6.5**: All functionality shall be keyboard accessible  
+**NFR-6.6**: Focus order shall be logical and intuitive  
+**NFR-6.7**: Focus indicators shall be clearly visible (2px outline)  
+**NFR-6.8**: No keyboard trap shall exist  
+**NFR-6.9**: Touch targets shall be ≥44px × 44px on mobile
+
+#### 6.6.3 Understandable
+**NFR-6.10**: Language shall be declared in HTML (`lang="en"`)  
+**NFR-6.11**: Link purposes shall be clear from link text alone  
+**NFR-6.12**: Page title shall be descriptive and unique
+
+#### 6.6.4 Robust
+**NFR-6.13**: HTML shall be valid and semantic  
+**NFR-6.14**: ARIA attributes shall be used correctly (only when semantic HTML insufficient)  
+**NFR-6.15**: Site shall be compatible with major screen readers (NVDA, JAWS, VoiceOver)
+
+### 6.7 Browser Compatibility
+
+**Priority:** Must Have (P0)
+
+**NFR-7.1**: System shall support the following browsers:
+
+| Browser | Minimum Version | Market Share |
+|---------|----------------|--------------|
+| Chrome (Desktop) | 90+ | 65% |
+| Safari (Desktop) | 14+ | 20% |
+| Firefox (Desktop) | 88+ | 5% |
+| Edge (Desktop) | 90+ | 5% |
+| Chrome (Mobile) | 90+ | 60% |
+| Safari (Mobile/iOS) | 14+ | 35% |
+| Samsung Internet | 14+ | 3% |
+
+**NFR-7.2**: Layout shall not break in any supported browser  
+**NFR-7.3**: Progressive enhancement shall be used (works without JS, enhanced with JS)  
+**NFR-7.4**: CSS Grid and Flexbox fallbacks shall be provided for older browsers
+
+### 6.8 SEO Requirements
+
+#### 6.8.1 On-Page SEO
+**Priority:** Should Have (P1)
+
+**NFR-8.1**: Page title: "Frederick Atkinson - Literary Creator & Medieval Scholar"  
+**NFR-8.2**: Meta description: "Book recommendations, medieval literature, and literary essays from Frederick Atkinson. 200k+ on TikTok, 100k+ on Instagram. Creator of Fredymology."  
+**NFR-8.3**: Canonical URL shall be set  
+**NFR-8.4**: Heading hierarchy shall be semantic (single H1, logical H2/H3)  
+**NFR-8.5**: Image alt text shall be descriptive and keyword-rich where appropriate
+
+#### 6.8.2 Social Media Meta Tags
+**NFR-8.6**: Open Graph tags shall be present for Facebook/LinkedIn sharing  
+**NFR-8.7**: Twitter Card meta tags shall be present  
+**NFR-8.8**: OG image shall be provided (1200×630px recommended)
+
+Example meta tags:
+```html
+<meta property="og:title" content="Frederick Atkinson - Literary Creator" />
+<meta property="og:description" content="Exploring medieval minds & modern stories through books" />
+<meta property="og:image" content="https://[domain]/og-image.jpg" />
+<meta property="og:url" content="https://[domain]" />
+<meta name="twitter:card" content="summary_large_image" />
+```
+
+#### 6.8.3 Structured Data
+**NFR-8.9**: Schema.org Person markup shall be added for rich results:
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Frederick Atkinson",
+  "description": "Literary creator exploring medieval minds & modern stories",
+  "url": "https://[domain]",
+  "sameAs": [
+    "https://tiktok.com/@frederick.atkinson",
+    "https://instagram.com/frederick_atkinson",
+    "https://youtube.com/@frederickatkinsonfredymology",
+    "https://linkedin.com/in/[profile]"
+  ]
+}
+```
+
+### 6.9 Usability Requirements
+
+**Priority:** Must Have (P0)
+
+**NFR-9.1**: First-time visitors shall understand the site's purpose within 3 seconds  
+**NFR-9.2**: Users shall reach any platform link within 2 taps/clicks from landing  
+**NFR-9.3**: Book recommendations shall be readable without zooming on mobile  
+**NFR-9.4**: Loading states shall be clear (progressive image loading)  
+**NFR-9.5**: No horizontal scroll shall occur on any viewport width ≥320px
+
+---
+
+## 7. Content Specifications
+
+### 7.1 Complete Text Content
+
+#### 7.1.1 Hero Section
+```
+Frederick Atkinson
+[decorative ornament]
+Literary creator exploring medieval minds & modern stories
+```
+
+#### 7.1.2 About Section
+```
+I run a literary TikTok (@frederick.atkinson) with 200k+ followers and Instagram (@frederick_atkinson) with 100k+ followers, where I share book recommendations, explore Old English and Anglo-Saxon literature, and dive into contemporary fiction.
+
+Creator of Fredymology - a video essay series on medieval literature and historical linguistics. Author of Sceadugenga and other medieval-inspired works.
+```
+
+#### 7.1.3 Platform Links Section
+**Section Title:** "Connect & Explore"
+
+**Link 1 - Substack (PRIMARY)**
+- **Platform:** Substack
+- **URL:** [PLACEHOLDER - Frederick to provide]
+- **Description:** "Long-form essays on literature, philosophy, and the medieval imagination. Dive deeper into the books and ideas that shape our world."
+
+**Link 2 - YouTube**
+- **Platform:** YouTube
+- **URL:** [PLACEHOLDER - Frederick to provide]
+- **Description:** "Fredymology: Video essays exploring Old English, Anglo-Saxon culture, and medieval literary history. From Beowulf to Chaucer."
+
+**Link 3 - Instagram**
+- **Platform:** Instagram
+- **Handle:** @frederick_atkinson
+- **URL:** https://instagram.com/frederick_atkinson
+- **Description:** "Daily book recommendations, literary musings, and glimpses into the reading life. 100k+ book lovers."
+
+**Link 4 - TikTok**
+- **Platform:** TikTok
+- **Handle:** @frederick.atkinson
+- **URL:** https://tiktok.com/@frederick.atkinson
+- **Description:** "BookTok for the thoughtful reader. 200k+ followers exploring books that might change your life."
+
+**Link 5 - My Books**
+- **Platform:** Goodreads/Author Page
+- **URL:** [PLACEHOLDER - Frederick to provide]
+- **Description:** "Sceadugenga and other medieval-inspired fiction. Stories of monsters, magic, and the old worlds."
+
+**Link 6 - LinkedIn**
+- **Platform:** LinkedIn
+- **URL:** [PLACEHOLDER - Frederick to provide]
+- **Description:** "Professional background and literary work."
+
+#### 7.1.4 Book Recommendations Section
+**Section Title:** "Frederick's Essential Reads"  
+**Subtitle:** "Books that might change your life"
+
+**Book 1: The Name of the Rose**
+- **Author:** Umberto Eco
+- **Cover Image:** `/book-covers/name-of-the-rose.jpg` [to be sourced]
+- **Frederick's Take:** "Medieval mystery meets semiotics in a labyrinth for the mind. A master class in how detective fiction can carry profound philosophical weight."
+- **Goodreads URL:** [OPTIONAL]
+
+**Book 2: Beowulf**
+- **Author:** Seamus Heaney (translator)
+- **Cover Image:** `/book-covers/beowulf.jpg` [to be sourced]
+- **Frederick's Take:** "The foundation of English literature, raw and mythic. Every line pulses with the Old English worldview - monsters aren't just evil, they're existential."
+- **Goodreads URL:** [OPTIONAL]
+
+**Book 3: The Remains of the Day**
+- **Author:** Kazuo Ishiguro
+- **Cover Image:** `/book-covers/remains-of-the-day.jpg` [to be sourced]
+- **Frederick's Take:** "A meditation on dignity, regret, and what we sacrifice for duty. Ishiguro's prose is deceptively simple, devastatingly precise."
+- **Goodreads URL:** [OPTIONAL]
+
+**Book 4: Piranesi**
+- **Author:** Susanna Clarke
+- **Cover Image:** `/book-covers/piranesi.jpg` [to be sourced]
+- **Frederick's Take:** "A love letter to wonder and the architecture of meaning. Clarke builds a world that feels both ancient and freshly discovered."
+- **Goodreads URL:** [OPTIONAL]
+
+**Book 5: The Left Hand of Darkness**
+- **Author:** Ursula K. Le Guin
+- **Cover Image:** `/book-covers/left-hand-darkness.jpg` [to be sourced]
+- **Frederick's Take:** "Science fiction as anthropology. Le Guin imagines gender fluidity not as allegory but as lived reality, reshaping how we see humanity."
+- **Goodreads URL:** [OPTIONAL]
+
+#### 7.1.5 Current Focus Section (Optional - P1)
+**Section Title:** "Now"
+
+```
+Currently reading every book shortlisted for the 2024 Booker Prize.
+
+Exploring: The intersection of cannibalistic love stories in contemporary fiction and what they reveal about desire and consumption.
+
+Working on: New episodes of Fredymology covering Middle English poetry and the world of Chaucer's pilgrims.
+```
+
+#### 7.1.6 Footer Section
+```
+[decorative ornament]
+
+© 2024 Frederick Atkinson
+Literary creator • Medieval scholar • BookTok storyteller
+
+"In books, we find the old worlds and new selves."
+```
+
+### 7.2 Asset Requirements
+
+#### 7.2.1 Images Needed
+1. **Book Covers (5 total)**
+   - Format: JPG or WebP
+   - Dimensions: 300×450px minimum (will be displayed at ~100px width)
+   - File size: <50KB each after optimization
+   - Source: Amazon, Goodreads, or publisher websites
+
+2. **Ornamental SVGs (3-4 total)**
+   - Hero flourish ornament
+   - Section divider ornament (reusable)
+   - Footer ornament
+   - Style: Hand-drawn, line art, medieval manuscript inspiration
+   - Color: Stroke only, muted brown (#8B7355)
+   - File size: <5KB each
+
+3. **Background Texture**
+   - Paper or linen texture
+   - Format: PNG (or CSS pattern)
+   - Dimensions: 500×500px (tileable)
+   - Opacity when applied: 0.03-0.05
+   - File size: <20KB
+
+4. **Open Graph Image**
+   - Dimensions: 1200×630px
+   - Format: JPG
+   - Content: Frederick's name, tagline, subtle background
+   - File size: <200KB
+   - Used for social media sharing previews
+
+#### 7.2.2 Icon Requirements
+Platform icons for link cards (6 total):
+- Substack: Pen/feather icon
+- YouTube: Play button icon
+- Instagram: Camera icon
+- TikTok: Musical note icon
+- Goodreads: Book icon
+- LinkedIn: Professional network icon
+
+**Icon specifications:**
+- Size: 24×24px
+- Format: SVG (inline or sprite sheet)
+- Color: Muted brown (#8B7355)
+- Style: Line icons, minimal, consistent stroke width
+
+### 7.3 URL Placeholders
+
+The following URLs need to be provided by Frederick:
+
+| Platform | Placeholder | Status |
+|----------|-------------|--------|
+| Substack | `[FREDERICK_SUBSTACK_URL]` | NEEDED |
+| YouTube | `[FREDERICK_YOUTUBE_URL]` | NEEDED |
+| Instagram | `https://instagram.com/frederick_atkinson` | CONFIRMED |
+| TikTok | `https://tiktok.com/@frederick.atkinson` | CONFIRMED |
+| Goodreads/Books | `[FREDERICK_BOOKS_URL]` | NEEDED |
+| LinkedIn | `[FREDERICK_LINKEDIN_URL]` | NEEDED |
+
+---
+
+## 8. Appendices
+
+### Appendix A: File Structure
+
+```
+frederick-atkinson-site/
+├── app/
+│   ├── layout.tsx                 # Root layout, fonts, metadata
+│   ├── page.tsx                   # Main landing page
+│   ├── globals.css                # Tailwind + custom styles
+│   └── favicon.ico                # Site favicon
+├── components/
+│   ├── Hero.tsx                   # Hero section component
+│   ├── About.tsx                  # About/bio section
+│   ├── Links.tsx                  # Platform links section
+│   ├── BookRecommendations.tsx    # Books section
+│   ├── CurrentFocus.tsx           # "Now" section (optional)
+│   ├── Footer.tsx                 # Footer component
+│   └── Ornament.tsx               # Reusable ornament component
+├── content/
+│   ├── links.json                 # Platform links data
+│   ├── books.json                 # Book recommendations data
+│   └── about.json                 # Bio and "now" content
+├── public/
+│   ├── book-covers/               # Book cover images
+│   │   ├── name-of-the-rose.jpg
+│   │   ├── beowulf.jpg
+│   │   ├── remains-of-the-day.jpg
+│   │   ├── piranesi.jpg
+│   │   └── left-hand-darkness.jpg
+│   ├── ornaments/                 # SVG ornamental graphics
+│   │   ├── hero-flourish.svg
+│   │   ├── section-divider.svg
+│   │   └── footer-ornament.svg
+│   ├── paper-texture.png          # Background texture
+│   └── og-image.jpg               # Social sharing image
+├── styles/
+│   └── ornaments.css              # Ornament-specific styles
+├── package.json                   # Dependencies
+├── tsconfig.json                  # TypeScript config
+├── tailwind.config.js             # Tailwind configuration
+├── next.config.js                 # Next.js configuration
+├── .eslintrc.json                 # ESLint rules
+├── .prettierrc                    # Prettier formatting
+└── README.md                      # Project documentation
+```
+
+### Appendix B: Design Mockup Reference
+
+**Mobile Layout (375px):**
+```
+┌─────────────────────────────┐
+│                             │
+│     Frederick Atkinson      │  ← H1, 2.5rem, center
+│         [ornament]          │
+│  Literary creator exploring │  ← Tagline, 1.125rem
+│  medieval minds & modern... │
+│                             │
+│ ─────────────────────────── │
+│                             │
+│  I run a literary TikTok... │  ← Bio paragraph
+│  (@frederick.atkinson)...   │
+│                             │
+│ ─────────────────────────── │
+│                             │
+│    Connect & Explore        │  ← H2, 1.75rem
+│      [divider ornament]     │
+│                             │
+│  ┌───────────────────────┐  │
+│  │  🖋️  Substack         │  │  ← Link card
+│  │  Long-form essays...  │  │
+│  └───────────────────────┘  │
+│                             │
+│  ┌───────────────────────┐  │
+│  │  📺  YouTube          │  │
+│  │  Fredymology: Video...│  │
+│  └───────────────────────┘  │
+│                             │
+│  [... 4 more link cards]   │
+│                             │
+│ ─────────────────────────── │
+│                             │
+│   Frederick's Essential     │  ← H2
+│         Reads               │
+│  Books that might change... │  ← Subtitle
+│      [divider ornament]     │
+│                             │
+│  ┌──┬───────────────────┐  │
+│  │📖│ The Name of the   │  │  ← Book card
+│  │  │ Rose              │  │
+│  │  │ by Umberto Eco    │  │
+│  │  │ "Medieval mystery"│  │
+│  └──┴───────────────────┘  │
+│                             │
+│  [... 4 more book cards]   │
+│                             │
+│ ─────────────────────────── │
+│                             │
+│      [footer ornament]      │
+│  © 2024 Frederick Atkinson │
+│  Literary creator • ...     │
+│  "In books, we find..."     │
+│                             │
+└─────────────────────────────┘
+```
+
+### Appendix C: Third-Party Dependencies
+
+**Production Dependencies:**
+```json
+{
+  "dependencies": {
+    "next": "^14.2.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "typescript": "^5.4.0"
+  }
+}
+```
+
+**Development Dependencies:**
+```json
+{
+  "devDependencies": {
+    "@types/node": "^20.12.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "tailwindcss": "^3.4.0",
+    "postcss": "^8.4.0",
+    "autoprefixer": "^10.4.0",
+    "eslint": "^8.57.0",
+    "eslint-config-next": "^14.2.0",
+    "prettier": "^3.2.0"
+  }
+}
+```
+
+**Fonts:**
+- Crimson Text (Google Fonts) - Primary serif
+- Alternative: Lora or EB Garamond if Crimson Text doesn't fit
+
+**Icons:**
+- Consider: Lucide Icons (React) or Heroicons
+- Or custom SVG icons for better brand fit
+
+### Appendix D: Deployment Checklist
+
+**Pre-Deployment:**
+- [ ] All placeholder URLs replaced with real URLs
+- [ ] All book cover images optimized and uploaded
+- [ ] All ornamental SVGs created and added
+- [ ] Paper texture background applied
+- [ ] OG image created and uploaded
+- [ ] Favicon created (16×16, 32×32, 180×180 for Apple)
+- [ ] All links tested (open in new tabs)
+- [ ] Mobile responsiveness verified (320px to 768px)
+- [ ] Desktop view tested (1024px+)
+- [ ] Lighthouse audit run (score ≥90)
+- [ ] Accessibility audit with axe DevTools
+- [ ] Cross-browser testing (Chrome, Safari, Firefox, Edge)
+- [ ] Screen reader testing (VoiceOver or NVDA)
+
+**Vercel Deployment:**
+- [ ] GitHub repository connected to Vercel
+- [ ] Environment variables set (if any)
+- [ ] Custom domain configured (if applicable)
+- [ ] HTTPS/SSL verified
+- [ ] Analytics enabled (Vercel Analytics or alternative)
+- [ ] Error monitoring setup (optional: Sentry)
+
+**Post-Deployment:**
+- [ ] Test all links on production URL
+- [ ] Verify OG image appears in social media previews (Facebook Debugger, Twitter Card Validator)
+- [ ] Check Google Search Console (submit sitemap if applicable)
+- [ ] Monitor Core Web Vitals in production
+- [ ] Share URL with Frederick for final approval
+
+### Appendix E: Maintenance Guide
+
+**Content Updates:**
+
+1. **Update Book Recommendations:**
+   - Edit `/content/books.json`
+   - Replace book data (title, author, commentary)
+   - Upload new book cover to `/public/book-covers/`
+   - Commit and push to Git (triggers auto-deploy)
+
+2. **Update Platform Links:**
+   - Edit `/content/links.json`
+   - Update URLs or descriptions
+   - Commit and push to Git
+
+3. **Update Bio or "Now" Section:**
+   - Edit `/content/about.json`
+   - Update text content
+   - Commit and push to Git
+
+**Technical Updates:**
+- Monthly: Update Next.js and dependencies (`npm update`)
+- Quarterly: Review Lighthouse scores and optimize if needed
+- Annually: Review browser support and update target versions
+
+**Backup Strategy:**
+- Git repository serves as version control
+- Vercel maintains deployment history (rollback available)
+- Book cover images backed up locally or in cloud storage
+
+### Appendix F: Color Accessibility Matrix
+
+| Foreground | Background | Ratio | WCAG AA | WCAG AAA |
+|------------|------------|-------|---------|----------|
+| Deep Charcoal (#2C2420) | Cream (#F5F1E8) | 9.2:1 | ✅ Pass | ✅ Pass |
+| Deep Charcoal (#2C2420) | Soft Beige (#E8E0D5) | 8.5:1 | ✅ Pass | ✅ Pass |
+| Medium Gray (#5A524C) | Cream (#F5F1E8) | 5.1:1 | ✅ Pass | ❌ Fail |
+| Muted Brown (#8B7355) | Cream (#F5F1E8) | 3.2:1 | ⚠️ Large text only | ❌ Fail |
+| Deep Charcoal (#2C2420) | Soft Cream (#FAF8F3) | 9.5:1 | ✅ Pass | ✅ Pass |
+
+**Recommendations:**
+- Use Deep Charcoal for all body text
+- Use Medium Gray only for secondary text (captions, metadata)
+- Muted Brown acceptable for large text (18px+) and icons
+- Never use Muted Brown for small body text (<18px)
+
+### Appendix G: SEO Keywords
+
+**Primary Keywords:**
+- Frederick Atkinson
+- Fredymology
+- Medieval literature
+- Old English literature
+- BookTok creator
+- Dark academia books
+
+**Secondary Keywords:**
+- Book recommendations
+- Literary TikTok
+- Anglo-Saxon literature
+- Beowulf analysis
+- Contemporary fiction reviews
+- Booker Prize books
+
+**Long-Tail Keywords:**
+- "Books that might change your life"
+- "Medieval literature video essays"
+- "Old English explained"
+- "Dark academia book recommendations"
+- "Literary creator TikTok"
+
+### Appendix H: Browser Testing Matrix
+
+| Browser | Version | Device | Priority | Status |
+|---------|---------|--------|----------|--------|
+| Chrome Mobile | 120+ | iPhone 14 | P0 | ⏳ |
+| Safari Mobile | 17+ | iPhone 14 | P0 | ⏳ |
+| Chrome Mobile | 120+ | Samsung Galaxy S23 | P0 | ⏳ |
+| Samsung Internet | 23+ | Samsung Galaxy S23 | P1 | ⏳ |
+| Chrome Desktop | 120+ | Windows 11 | P1 | ⏳ |
+| Safari Desktop | 17+ | macOS Sonoma | P1 | ⏳ |
+| Firefox Desktop | 121+ | Windows 11 | P1 | ⏳ |
+| Edge Desktop | 120+ | Windows 11 | P2 | ⏳ |
+
+---
+
+## Document Approval
+
+**Prepared by:** [Your Name]  
+**Date:** November 21, 2024  
+**Version:** 1.0
+
+**Stakeholder Approval:**
+- [ ] Frederick Atkinson (Content Owner)
+- [ ] Developer (Implementation)
+- [ ] Designer (Visual Review - if applicable)
+
+**Next Steps:**
+1. Frederick to provide all placeholder URLs
+2. Source or create book cover images
+3. Create/source ornamental SVG graphics
+4. Begin development with Claude Code/Cursor using this SRS
+5. Iterative review and refinement
+
+---
+
+**END OF SOFTWARE REQUIREMENTS SPECIFICATION**
